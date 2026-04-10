@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #0b0c10;
+  --glass-bg: rgba(22, 24, 30, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 24px;
+  
+  --accent-primary: #6366f1;
+  --accent-secondary: #a855f7;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  --shadow-glow: 0 0 32px rgba(99, 102, 241, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+  user-select: none; /* Crucial for custom mouse to avoid accidental text selection */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  /* Hide native cursor globally if we really want to simulate only virtual, but let's keep it 
+     for users playing around right now. Or maybe we hide it when HandMouse is active? 
+     Let's keep default cursor visible for fallback. */
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Animated Shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.6;
+}
+.shape-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-primary);
+  top: -100px;
+  left: -100px;
+  animation: float 12s ease-in-out infinite alternate;
+}
+.shape-2 {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-secondary);
+  bottom: -200px;
+  right: -100px;
+  animation: float 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, 30px) scale(1.1); }
+  100% { transform: translate(-20px, 60px) scale(0.9); }
+}
+
+/* Sidebar */
+.glass-sidebar {
+  width: 260px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-right: 1px solid var(--glass-border);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #fff, #a855f7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-icon {
+  color: var(--accent-secondary);
+  -webkit-text-fill-color: initial;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.nav-menu li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.nav-menu li:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+.nav-menu li.active {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent);
+  color: var(--accent-primary);
+  border-left: 3px solid var(--accent-primary);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+}
+
+.glass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.glass-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-glow);
+}
+.glass-card h3 {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.interactive {
+  cursor: pointer;
+}
+.stat-value {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.instruction-card ul {
+  list-style: none;
+}
+.instruction-card li {
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+.instruction-card li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent-secondary);
+}
+
+/* Slider Custom */
+.custom-slider {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  outline: none;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--accent-primary);
+  transition: transform 0.2s;
+}
+.custom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+.slider-label {
+  text-align: right;
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+/* Interactive Zones */
+.interactive-boxes {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 1rem;
+}
+.box-btn {
+  flex: 1;
+  height: 80px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.box-btn:hover { opacity: 0.8; transform: scale(1.05); }
+.box-btn:active { transform: scale(0.95); }
+.box-btn.red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.box-btn.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.box-btn.green { background: linear-gradient(135deg, #10b981, #047857); }
+
+/* --- Virtual Mouse Core Styles --- */
+
+.camera-widget {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 240px;
+  height: 160px;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  z-index: 100;
+  transition: opacity 0.3s;
+}
+.camera-widget:hover {
+  opacity: 0.3; /* allows seeing UI behind it when hovered natively */
+}
+
+.video-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror camera */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.video-feed.ready {
+  opacity: 1;
+}
+
+.camera-loading, .camera-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #fff;
+  z-index: 2;
+  text-align: center;
+  padding: 1rem;
+}
+.camera-error {
+  color: #ef4444;
+  background: rgba(0,0,0,0.8);
+}
+
+.camera-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #4ade80;
+  z-index: 2;
+}
+
+/* Virtual Cursor */
+.virtual-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* Crucial: ensures it doesn't block DOM clicks */
+  z-index: 9999;
+  transition: transform 0.05s linear; /* Smooth micro-movement */
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-primary);
+  border-radius: 50%;
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  box-shadow: 0 0 15px var(--accent-primary);
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(168, 85, 247, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  transition: all 0.2s ease;
+}
+
+.virtual-cursor.cursor-active .cursor-ring {
+  transform: scale(0.5);
+  border-color: #4ade80;
+  border-width: 4px;
+}
+.virtual-cursor.cursor-active .cursor-dot {
+  background-color: #4ade80;
+  box-shadow: 0 0 20px #4ade80;
+  transform: scale(1.5);
+}
+
+/* Ripple Animation */
+.click-ripple {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #4ade80;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  animation: ripple-out 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes ripple-out {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .app-container { flex-direction: column; }
+  .glass-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--glass-border); padding: 1rem; }
+  .logo { margin-bottom: 1rem; }
+  .nav-menu { flex-direction: row; justify-content: space-around; }
+  .nav-menu span { display: none; }
+  .main-content { padding: 1rem; }
+  .camera-widget { width: 150px; height: 100px; bottom: 1rem; right: 1rem; }
+}
