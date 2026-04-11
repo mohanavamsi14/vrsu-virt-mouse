@@ -22,7 +22,7 @@ def resource_path(relative_path):
         base_path = sys._MEIPASS
         return os.path.join(base_path, relative_path)
     except Exception:
-        base_path = os.path.abspath(".")
+        base_path = os.path.dirname(os.path.abspath(__file__))
         # If running from python_backend natively
         if relative_path == "dist":
             return os.path.join(base_path, "..", "dist")
